@@ -1,15 +1,57 @@
 @import "tailwindcss";
 
+/* Rounder, unified corner scale (user: 圆角再圆润流畅一点).
+   Tailwind radius tokens bumped one notch so every rounded-* in the app
+   gets smoother: md 14 / lg 16 (inputs, small buttons) / xl 20 (buttons,
+   inner cards) / 2xl 28 (cards, modals) / 3xl 32 (sheets). */
+@theme {
+  --radius-md: 0.875rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+  --radius-3xl: 2rem;
+}
+
+/* Squircle continuous curvature where supported (Chromium), large-radius
+   fallback elsewhere — corners flow instead of kinking. */
+.soft-card,
+.soft-input,
+.liquid-glass-bar,
+.liquid-glass-tray,
+.liquid-glass-control,
+.liquid-glass-active,
+.liquid-glass-btn-dark,
+[class*="rounded-"] {
+  corner-shape: squircle;
+}
+
 @layer base {
   :root {
-    --font-sans-cn: "Inter", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-serif-cn: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
-    --font-mono-num: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    /* System Chinese sans only: no webfont download, no mixed fallback glyphs.
+       PingFang (Apple) / YaHei (Windows) / Noto Sans SC (Android) all render clean. */
+    --font-sans-cn: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
 
   html {
     font-family: var(--font-sans-cn);
     -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-synthesis: none;
+  }
+
+  /* Chinese headings: no negative tracking (it squeezes glyphs and looks odd),
+     semibold weight + comfortable line-height reads premium. */
+  h1, h2, h3 {
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+    font-weight: 600;
+  }
+
+  button, input, textarea, select {
+    font-family: inherit;
+    letter-spacing: 0.01em;
   }
 
   body {
@@ -20,14 +62,18 @@
   }
 }
 
-/* Restrained editorial serif accent: used sparingly for brand wordmark & cover display title */
+/* Display titles: same clean sans, heavier weight — serif removed entirely. */
 .font-serif-editorial {
-  font-family: var(--font-serif-cn);
+  font-family: var(--font-sans-cn);
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
+/* Numbers: same sans with tabular figures, no monospace (mono digits looked techy/odd). */
 .font-mono-num {
-  font-family: var(--font-mono-num);
+  font-family: var(--font-sans-cn);
   font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
 .tabular-nums {
@@ -45,21 +91,22 @@
 
 /* Soft UI translucent porcelain surface cards for form groups & panels (crisp, never muddy) */
 .soft-card {
-  background: rgba(255, 255, 255, 0.84);
-  border: 1px solid rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 1.75rem;
+  border: 0.5px solid rgba(255, 255, 255, 0.85);
   box-shadow:
     0 1px 2px rgba(15, 23, 42, 0.04),
     0 10px 28px -16px rgba(15, 23, 42, 0.09),
-    0 0 0 1px rgba(15, 23, 42, 0.055),
+    0 0 0 0.5px rgba(15, 23, 42, 0.045),
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .soft-input {
   width: 100%;
-  border-radius: 0.75rem;
-  border: 1px solid rgba(15, 23, 42, 0.09);
+  border-radius: 1rem;
+  border: 0.5px solid rgba(15, 23, 42, 0.08);
   background: rgba(255, 255, 255, 0.94);
-  padding: 0.625rem 0.875rem;
+  padding: 0.6875rem 0.9375rem;
   font-size: 14px;
   color: #0f172a;
   box-shadow:
@@ -102,7 +149,7 @@
 
 .liquid-glass-tray {
   background: rgba(241, 245, 251, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 0.5px solid rgba(255, 255, 255, 0.7);
   box-shadow:
     inset 0 1px 2px rgba(15, 23, 42, 0.06),
     0 1px 0 rgba(255, 255, 255, 0.9);
@@ -112,76 +159,59 @@
 
 .liquid-glass-control {
   position: relative;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 254, 0.74) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.55);
+  border: 0.5px solid rgba(255, 255, 255, 0.6);
   box-shadow:
-    0 0 0 1px rgba(15, 23, 42, 0.065),
-    0 4px 12px -4px rgba(15, 23, 42, 0.08),
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(15, 23, 42, 0.03);
-  -webkit-backdrop-filter: blur(14px) saturate(170%);
-  backdrop-filter: blur(14px) saturate(170%);
-  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease, background 150ms ease, color 150ms ease;
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 10px -4px rgba(15, 23, 42, 0.08);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  transition: background 150ms ease, box-shadow 150ms ease, color 150ms ease;
 }
 
 .liquid-glass-control:hover:not(:disabled) {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.86) 100%);
+  background: rgba(255, 255, 255, 0.75);
   box-shadow:
-    0 0 0 1px rgba(15, 23, 42, 0.11),
-    0 8px 18px -6px rgba(15, 23, 42, 0.12),
-    inset 0 1px 0 #ffffff;
-  transform: translateY(-0.5px);
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 3px 12px -4px rgba(15, 23, 42, 0.10);
 }
 
 .liquid-glass-control:active:not(:disabled) {
-  transform: translateY(0);
-  box-shadow:
-    0 0 0 1px rgba(15, 23, 42, 0.08),
-    0 2px 6px -2px rgba(15, 23, 42, 0.08),
-    inset 0 1px 2px rgba(15, 23, 42, 0.05);
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .liquid-glass-active {
   position: relative;
-  background: linear-gradient(180deg, #ffffff 0%, rgba(248, 250, 255, 0.95) 100%);
-  border: 1px solid rgba(255, 255, 255, 1);
+  background: rgba(255, 255, 255, 0.88);
+  border: 0.5px solid rgba(255, 255, 255, 0.8);
   color: #0f172a;
   box-shadow:
-    0 0 0 1px rgba(15, 23, 42, 0.14),
-    0 6px 16px -6px rgba(15, 23, 42, 0.14),
     inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgba(15, 23, 42, 0.04);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  backdrop-filter: blur(16px) saturate(180%);
+    0 2px 10px -4px rgba(15, 23, 42, 0.10);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
 }
 
 .liquid-glass-btn-dark {
   position: relative;
-  background: linear-gradient(180deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.96) 100%);
+  background: rgba(15, 23, 42, 0.78);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 0.5px solid rgba(255, 255, 255, 0.28);
   box-shadow:
-    0 10px 24px -8px rgba(15, 23, 42, 0.38),
-    0 2px 6px -1px rgba(15, 23, 42, 0.18),
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.34),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.32);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  backdrop-filter: blur(14px) saturate(160%);
-  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease, background 150ms ease;
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 4px 14px -6px rgba(15, 23, 42, 0.25);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  transition: background 150ms ease, box-shadow 150ms ease;
 }
 
 .liquid-glass-btn-dark:hover:not(:disabled) {
-  background: linear-gradient(180deg, rgba(39, 53, 74, 0.94) 0%, rgba(15, 23, 42, 0.98) 100%);
-  box-shadow:
-    0 14px 28px -8px rgba(15, 23, 42, 0.44),
-    0 3px 8px -1px rgba(15, 23, 42, 0.2),
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.42);
-  transform: translateY(-0.5px);
+  background: rgba(15, 23, 42, 0.88);
 }
 
 .liquid-glass-btn-dark:active:not(:disabled) {
-  transform: translateY(0);
+  background: rgba(15, 23, 42, 0.68);
 }
 
 /* Progressive Chromium SVG Displacement + Chromatic Refraction */
