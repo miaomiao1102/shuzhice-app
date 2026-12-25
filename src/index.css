@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans-cn: "Inter", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif-cn: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+    --font-mono-num: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans-cn);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans-cn);
+    background-color: #f6f8fc;
+    color: #0f172a;
+    overflow-x: hidden;
+  }
+}
+
+/* Restrained editorial serif accent: used sparingly for brand wordmark & cover display title */
+.font-serif-editorial {
+  font-family: var(--font-serif-cn);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono-num);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Luminous airy Soft UI ambient canvas — clean porcelain light with soft diffused washes */
+.app-ambient-canvas {
+  background-color: #f6f8fc;
+  background-image:
+    radial-gradient(62% 52% at 6% 4%, rgba(219, 234, 254, 0.62) 0%, rgba(219, 234, 254, 0) 68%),
+    radial-gradient(54% 48% at 96% 6%, rgba(255, 228, 238, 0.56) 0%, rgba(255, 228, 238, 0) 68%),
+    radial-gradient(58% 45% at 52% 100%, rgba(232, 240, 254, 0.42) 0%, rgba(232, 240, 254, 0) 70%);
+}
+
+/* Soft UI translucent porcelain surface cards for form groups & panels (crisp, never muddy) */
+.soft-card {
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 28px -16px rgba(15, 23, 42, 0.09),
+    0 0 0 1px rgba(15, 23, 42, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.soft-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  background: rgba(255, 255, 255, 0.94);
+  padding: 0.625rem 0.875rem;
+  font-size: 14px;
+  color: #0f172a;
+  box-shadow:
+    inset 0 1px 2px rgba(15, 23, 42, 0.025),
+    0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.soft-input::placeholder {
+  color: #94a3b8;
+}
+
+.soft-input:hover {
+  border-color: rgba(15, 23, 42, 0.16);
+  background: #ffffff;
+}
+
+.soft-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.34);
+  box-shadow:
+    0 0 0 3px rgba(15, 23, 42, 0.06),
+    0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+/* ============================================================================
+   Liquid Glass Control Chrome (Strictly for Nav, Toolbars, Theme Bar & Primary Buttons)
+   Safari/Firefox gracefully use clean frosted glass; Chromium layers SVG optical refraction.
+   ============================================================================ */
+.liquid-glass-bar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.66) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  backdrop-filter: blur(20px) saturate(175%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.06),
+    0 10px 30px -18px rgba(15, 23, 42, 0.12);
+}
+
+.liquid-glass-tray {
+  background: rgba(241, 245, 251, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 2px rgba(15, 23, 42, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+}
+
+.liquid-glass-control {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 254, 0.74) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.065),
+    0 4px 12px -4px rgba(15, 23, 42, 0.08),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.03);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.liquid-glass-control:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.86) 100%);
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.11),
+    0 8px 18px -6px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 #ffffff;
+  transform: translateY(-0.5px);
+}
+
+.liquid-glass-control:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.08),
+    0 2px 6px -2px rgba(15, 23, 42, 0.08),
+    inset 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.liquid-glass-active {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, rgba(248, 250, 255, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 1);
+  color: #0f172a;
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.14),
+    0 6px 16px -6px rgba(15, 23, 42, 0.14),
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 0 rgba(15, 23, 42, 0.04);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+}
+
+.liquid-glass-btn-dark {
+  position: relative;
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.96) 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 10px 24px -8px rgba(15, 23, 42, 0.38),
+    0 2px 6px -1px rgba(15, 23, 42, 0.18),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.32);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease, background 150ms ease;
+}
+
+.liquid-glass-btn-dark:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgba(39, 53, 74, 0.94) 0%, rgba(15, 23, 42, 0.98) 100%);
+  box-shadow:
+    0 14px 28px -8px rgba(15, 23, 42, 0.44),
+    0 3px 8px -1px rgba(15, 23, 42, 0.2),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.42);
+  transform: translateY(-0.5px);
+}
+
+.liquid-glass-btn-dark:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Progressive Chromium SVG Displacement + Chromatic Refraction */
+@supports (backdrop-filter: url(#liquid-glass-refract)) {
+  .liquid-glass-bar {
+    backdrop-filter: url(#liquid-glass-refract) blur(14px) saturate(185%);
+  }
+
+  .liquid-glass-control {
+    backdrop-filter: url(#liquid-glass-refract) blur(10px) saturate(175%);
+  }
+
+  .liquid-glass-active {
+    backdrop-filter: url(#liquid-glass-refract) blur(12px) saturate(185%);
+  }
+
+  .liquid-glass-btn-dark {
+    backdrop-filter: url(#liquid-glass-refract) blur(10px) saturate(170%);
+  }
+}
+
+/* Subtle refined scrollbars */
+.thin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.12);
+  border-radius: 9999px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.24);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

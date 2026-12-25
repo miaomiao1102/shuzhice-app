@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#1A1918" />
+  <rect x="36" y="36" width="440" height="440" rx="84" stroke="#C9A459" stroke-opacity="0.35" stroke-width="4" />
+  <!-- Minimalist editorial slide frame & vertical spine -->
+  <rect x="116" y="132" width="280" height="196" rx="20" fill="#F6F5F1" />
+  <rect x="312" y="132" width="84" height="196" rx="0" fill="#EFECE4" />
+  <path d="M312 132H376C387.046 132 396 140.954 396 152V308C396 319.046 387.046 328 376 328H312V132Z" fill="#E6DFD3" />
+  <rect x="148" y="168" width="48" height="8" rx="4" fill="#B96B77" />
+  <rect x="148" y="196" width="128" height="16" rx="5" fill="#1A1918" />
+  <rect x="148" y="226" width="104" height="10" rx="5" fill="#7A746B" />
+  <rect x="148" y="248" width="84" height="10" rx="5" fill="#A39E93" />
+  <rect x="338" y="208" width="32" height="44" rx="6" fill="#C9A459" />
+  <!-- Bottom presentation stand / monograph line -->
+  <rect x="176" y="356" width="160" height="10" rx="5" fill="#F6F5F1" fill-opacity="0.85" />
+  <rect x="216" y="382" width="80" height="8" rx="4" fill="#C9A459" />
+</svg>

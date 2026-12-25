@@ -1,0 +1,6 @@
+{
+  "name": "述职册 — 年终述职 PPT 生成工具",
+  "description": "纯前端本地运行的年终述职 PPT 生成工具，支持四套高级视觉风格、结构化填写、数据图表、超限自动拆页与浏览器本地导出带讲稿的真实 PPTX 文件。",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
