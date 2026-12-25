@@ -1,19 +1,38 @@
 @import "tailwindcss";
 
-/* Rounder, unified corner scale (user: 圆角再圆润流畅一点).
-   Tailwind radius tokens bumped one notch so every rounded-* in the app
-   gets smoother: md 14 / lg 16 (inputs, small buttons) / xl 20 (buttons,
-   inner cards) / 2xl 28 (cards, modals) / 3xl 32 (sheets). */
+/* ============================================================================
+   述职册 UI 重做 — 清透质感 (Glassmorphism + Soft UI)
+   Reference: 高级审美UI学习空间 / ref-clear-soft-ui.jpg
+   Restrained pale blue-grey backdrop, white translucent glass, big soft
+   radii, hairline borders, diffuse shadows, generous whitespace.
+   No candy gradients, no chromatic pink/blue edges, no square bars.
+   ============================================================================ */
+
 @theme {
-  --radius-md: 0.875rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.25rem;
-  --radius-2xl: 1.75rem;
-  --radius-3xl: 2rem;
+  /* Corner scale: everything flows, nothing kinks. */
+  --radius-md: 0.875rem;   /* 14px chips */
+  --radius-lg: 1.125rem;   /* 18px inputs, inner blocks */
+  --radius-xl: 1.375rem;   /* 22px buttons, inner cards */
+  --radius-2xl: 1.875rem;  /* 30px cards, modals */
+  --radius-3xl: 2.25rem;   /* 36px sheets */
+
+  /* Ink scale remapped to blue-grey so every slate-* utility in the app
+     shifts to the clear-soft palette without touching component logic. */
+  --color-slate-50: #f4f8f9;
+  --color-slate-100: #e9eff2;
+  --color-slate-200: #d9e3e8;
+  --color-slate-300: #bfcdd4;
+  --color-slate-400: #9db0b9;
+  --color-slate-500: #7a8e98;
+  --color-slate-600: #5a6e78;
+  --color-slate-700: #41545f;
+  --color-slate-800: #2b3d47;
+  --color-slate-900: #1d2b33;
+  --color-slate-950: #142027;
 }
 
 /* Squircle continuous curvature where supported (Chromium), large-radius
-   fallback elsewhere — corners flow instead of kinking. */
+   fallback elsewhere. */
 .soft-card,
 .soft-input,
 .liquid-glass-bar,
@@ -27,9 +46,12 @@
 
 @layer base {
   :root {
-    /* System Chinese sans only: no webfont download, no mixed fallback glyphs.
-       PingFang (Apple) / YaHei (Windows) / Noto Sans SC (Android) all render clean. */
+    /* System Chinese sans only: no webfont download, no mixed fallback glyphs. */
     --font-sans-cn: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --ink: #1d2b33;
+    --ink-soft: #5a6e78;
+    --hairline: rgba(255, 255, 255, 0.75);
+    --hairline-ink: rgba(29, 43, 51, 0.07);
   }
 
   html {
@@ -41,8 +63,6 @@
     font-synthesis: none;
   }
 
-  /* Chinese headings: no negative tracking (it squeezes glyphs and looks odd),
-     semibold weight + comfortable line-height reads premium. */
   h1, h2, h3 {
     letter-spacing: 0.01em;
     line-height: 1.35;
@@ -56,15 +76,14 @@
 
   body {
     font-family: var(--font-sans-cn);
-    background-color: #e9eef9;
-    color: #0f172a;
+    background-color: #e9eff2;
+    color: var(--ink);
     overflow-x: hidden;
   }
 
-  /* Fixed colourful ambient layer: saturated pink/blue/violet/mint glows at
-     the edges so frosted + refractive glass actually has colour to bend.
-     Centre stays pale for text readability. Fixed = glass picks up colour
-     while scrolling. Pure gradients, no blur filter, cheap on phones. */
+  /* Restrained clear backdrop: pale blue-grey with one soft white glow up
+     top and a whisper of cool blue low-left. Just enough tonal variation
+     for glass to read as glass — never saturated, never candy. */
   body::before {
     content: "";
     position: fixed;
@@ -72,23 +91,21 @@
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(58% 42% at 0% 0%, rgba(147, 197, 253, 0.85) 0%, rgba(147, 197, 253, 0) 70%),
-      radial-gradient(55% 40% at 100% 2%, rgba(249, 168, 212, 0.8) 0%, rgba(249, 168, 212, 0) 70%),
-      radial-gradient(50% 38% at 92% 58%, rgba(196, 181, 253, 0.65) 0%, rgba(196, 181, 253, 0) 72%),
-      radial-gradient(52% 40% at 4% 72%, rgba(153, 246, 228, 0.6) 0%, rgba(153, 246, 228, 0) 72%),
-      radial-gradient(46% 34% at 50% 108%, rgba(253, 186, 220, 0.7) 0%, rgba(253, 186, 220, 0) 72%),
-      linear-gradient(160deg, #dbeafe 0%, #f3e8ff 42%, #ffe4f1 78%, #e0f2fe 100%);
+      radial-gradient(90% 55% at 50% -10%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%),
+      radial-gradient(70% 50% at -10% 85%, rgba(196, 216, 226, 0.55) 0%, rgba(196, 216, 226, 0) 72%),
+      radial-gradient(65% 45% at 110% 70%, rgba(214, 226, 233, 0.5) 0%, rgba(214, 226, 233, 0) 72%),
+      linear-gradient(175deg, #eef3f5 0%, #e6edf0 55%, #e2eaee 100%);
   }
 }
 
-/* Display titles: same clean sans, heavier weight — serif removed entirely. */
+/* Display titles: clean sans, heavier weight. */
 .font-serif-editorial {
   font-family: var(--font-sans-cn);
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 
-/* Numbers: same sans with tabular figures, no monospace (mono digits looked techy/odd). */
+/* Numbers: same sans with tabular figures. */
 .font-mono-num {
   font-family: var(--font-sans-cn);
   font-variant-numeric: tabular-nums;
@@ -99,175 +116,175 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Ambient colour lives on fixed body::before; canvas stays transparent so
-   glass surfaces refract the glows behind them. */
 .app-ambient-canvas {
   background: transparent;
 }
 
-/* Soft UI translucent porcelain surface cards for form groups & panels (crisp, never muddy) */
+/* ----------------------------------------------------------------------------
+   Soft glass card — white translucent, 30px radius, hairline, diffuse shadow.
+   ---------------------------------------------------------------------------- */
 .soft-card {
-  background: linear-gradient(150deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.42) 55%, rgba(255, 255, 255, 0.5) 100%);
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
-  backdrop-filter: blur(14px) saturate(180%);
-  border-radius: 1.75rem;
-  border: 0.5px solid rgba(255, 255, 255, 0.65);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.48) 60%, rgba(255, 255, 255, 0.56) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-radius: 1.875rem;
+  border: 0.5px solid var(--hairline);
   box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 12px 30px -16px rgba(99, 102, 241, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 1px 0 0 rgba(255, 150, 200, 0.14),
-    inset -1px 0 0 rgba(96, 165, 250, 0.14);
+    0 1px 2px rgba(43, 61, 71, 0.03),
+    0 18px 40px -22px rgba(90, 120, 135, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
+/* Inputs sit one layer above the card: whiter, quieter, roomier. */
 .soft-input {
   width: 100%;
-  border-radius: 1rem;
-  border: 0.5px solid rgba(15, 23, 42, 0.08);
-  background: rgba(255, 255, 255, 0.68);
-  -webkit-backdrop-filter: blur(8px) saturate(160%);
-  backdrop-filter: blur(8px) saturate(160%);
-  padding: 0.6875rem 0.9375rem;
+  border-radius: 1.125rem;
+  border: 0.5px solid var(--hairline-ink);
+  background: rgba(255, 255, 255, 0.74);
+  padding: 0.75rem 1rem;
   font-size: 14px;
-  color: #0f172a;
+  line-height: 1.55;
+  color: var(--ink);
   box-shadow:
-    inset 0 1px 2px rgba(15, 23, 42, 0.025),
+    inset 0 1px 2px rgba(43, 61, 71, 0.03),
     0 1px 0 rgba(255, 255, 255, 0.9);
-  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
 }
 
 .soft-input::placeholder {
-  color: #94a3b8;
+  color: #9db0b9;
 }
 
 .soft-input:hover {
-  border-color: rgba(15, 23, 42, 0.16);
-  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(29, 43, 51, 0.14);
+  background: rgba(255, 255, 255, 0.88);
 }
 
 .soft-input:focus {
   outline: none;
-  background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(15, 23, 42, 0.34);
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(120, 160, 178, 0.65);
   box-shadow:
-    0 0 0 3px rgba(15, 23, 42, 0.06),
-    0 1px 2px rgba(15, 23, 42, 0.04);
+    0 0 0 3px rgba(159, 195, 212, 0.28),
+    0 2px 8px -4px rgba(90, 120, 135, 0.25);
 }
 
 /* ============================================================================
-   Liquid Glass Control Chrome (Strictly for Nav, Toolbars, Theme Bar & Primary Buttons)
-   Safari/Firefox gracefully use clean frosted glass; Chromium layers SVG optical refraction.
+   Liquid glass chrome — floating capsule bars, pill trays, round buttons.
+   Safari/Firefox: clean frosted glass. Chromium: SVG optical refraction.
    ============================================================================ */
 .liquid-glass-bar {
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.3) 55%, rgba(255, 255, 255, 0.4) 100%);
-  -webkit-backdrop-filter: blur(14px) saturate(200%);
-  backdrop-filter: blur(14px) saturate(200%);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.4) 60%, rgba(255, 255, 255, 0.48) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 0.5px solid var(--hairline);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
-    inset 1px 0 0 rgba(255, 150, 200, 0.2),
-    inset -1px 0 0 rgba(96, 165, 250, 0.2),
-    0 10px 30px -18px rgba(99, 102, 241, 0.25);
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.5),
+    0 16px 38px -20px rgba(90, 120, 135, 0.38);
 }
 
+/* Recessed capsule tray that holds segmented controls. */
 .liquid-glass-tray {
-  background: linear-gradient(150deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.2) 100%);
-  border: 0.5px solid rgba(255, 255, 255, 0.55);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.28) 100%);
+  border: 0.5px solid rgba(255, 255, 255, 0.6);
   box-shadow:
-    inset 0 1px 2px rgba(99, 102, 241, 0.1),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.7),
-    inset 1px 0 0 rgba(255, 150, 200, 0.16),
-    inset -1px 0 0 rgba(96, 165, 250, 0.16);
-  -webkit-backdrop-filter: blur(10px) saturate(190%);
-  backdrop-filter: blur(10px) saturate(190%);
+    inset 0 1px 3px rgba(90, 120, 135, 0.12),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.75);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  backdrop-filter: blur(14px) saturate(145%);
 }
 
+/* Glass pill / round button. Radius forced to full pill: icon-only buttons
+   (equal min-w/min-h) become circles, labelled ones become capsules. */
 .liquid-glass-control {
   position: relative;
-  background: linear-gradient(150deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.26) 60%, rgba(255, 255, 255, 0.36) 100%);
-  border: 0.5px solid rgba(255, 255, 255, 0.65);
+  border-radius: 999px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.52) 100%);
+  border: 0.5px solid rgba(255, 255, 255, 0.8);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.4),
-    inset 1px 0 0 rgba(255, 150, 200, 0.22),
-    inset -1px 0 0 rgba(96, 165, 250, 0.22),
-    0 4px 14px -6px rgba(99, 102, 241, 0.22);
-  -webkit-backdrop-filter: blur(10px) saturate(200%);
-  backdrop-filter: blur(10px) saturate(200%);
-  transition: background 150ms ease, box-shadow 150ms ease, color 150ms ease;
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+    0 6px 16px -10px rgba(90, 120, 135, 0.4);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  transition: background 160ms ease, box-shadow 160ms ease, color 160ms ease, transform 160ms ease;
 }
 
 .liquid-glass-control:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.58);
+  background: rgba(255, 255, 255, 0.86);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 3px 12px -4px rgba(15, 23, 42, 0.10);
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 8px 20px -12px rgba(90, 120, 135, 0.45);
 }
 
 .liquid-glass-control:active:not(:disabled) {
-  background: rgba(255, 255, 255, 0.3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.6);
+  transform: scale(0.985);
 }
 
+/* Selected segment: near-solid white pill floating in the tray. */
 .liquid-glass-active {
   position: relative;
-  background: linear-gradient(150deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.5) 100%);
-  border: 0.5px solid rgba(255, 255, 255, 0.85);
-  color: #0f172a;
+  border-radius: 999px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.88) 100%);
+  border: 0.5px solid rgba(255, 255, 255, 0.95);
+  color: var(--ink);
   box-shadow:
     inset 0 1px 0 #ffffff,
-    inset 1px 0 0 rgba(255, 150, 200, 0.25),
-    inset -1px 0 0 rgba(96, 165, 250, 0.25),
-    0 4px 14px -6px rgba(99, 102, 241, 0.28);
-  -webkit-backdrop-filter: blur(10px) saturate(210%);
-  backdrop-filter: blur(10px) saturate(210%);
+    0 6px 16px -8px rgba(90, 120, 135, 0.42);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
 }
 
+/* Primary action: deep blue-grey glass capsule, never a black slab. */
 .liquid-glass-btn-dark {
   position: relative;
-  background: linear-gradient(150deg, rgba(30, 41, 82, 0.66) 0%, rgba(15, 23, 42, 0.58) 100%);
+  border-radius: 999px;
+  background: linear-gradient(160deg, rgba(58, 82, 96, 0.92) 0%, rgba(38, 56, 67, 0.9) 100%);
   color: #ffffff;
-  border: 0.5px solid rgba(255, 255, 255, 0.28);
+  border: 0.5px solid rgba(255, 255, 255, 0.35);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 4px 14px -6px rgba(15, 23, 42, 0.25);
-  -webkit-backdrop-filter: blur(10px) saturate(200%);
-  backdrop-filter: blur(10px) saturate(200%);
-  transition: background 150ms ease, box-shadow 150ms ease;
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 10px 22px -12px rgba(38, 56, 67, 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
 .liquid-glass-btn-dark:hover:not(:disabled) {
-  background: rgba(15, 23, 42, 0.74);
+  background: linear-gradient(160deg, rgba(66, 92, 107, 0.95) 0%, rgba(43, 63, 75, 0.93) 100%);
 }
 
 .liquid-glass-btn-dark:active:not(:disabled) {
-  background: rgba(15, 23, 42, 0.5);
+  transform: scale(0.985);
 }
 
-/* Progressive Chromium SVG Displacement + Chromatic Refraction */
+/* Progressive Chromium SVG displacement refraction on the capsule chrome. */
 @supports (backdrop-filter: url(#liquid-glass-refract)) {
   .liquid-glass-bar {
-    backdrop-filter: url(#liquid-glass-refract) blur(6px) saturate(210%);
+    backdrop-filter: url(#liquid-glass-refract) blur(8px) saturate(155%);
   }
 
   .liquid-glass-tray {
-    backdrop-filter: url(#liquid-glass-refract) blur(4px) saturate(200%);
+    backdrop-filter: url(#liquid-glass-refract) blur(5px) saturate(150%);
   }
 
   .liquid-glass-control {
-    backdrop-filter: url(#liquid-glass-refract) blur(3px) saturate(210%);
+    backdrop-filter: url(#liquid-glass-refract) blur(4px) saturate(155%);
   }
 
   .liquid-glass-active {
-    backdrop-filter: url(#liquid-glass-refract) blur(4px) saturate(215%);
+    backdrop-filter: url(#liquid-glass-refract) blur(5px) saturate(155%);
   }
 
   .liquid-glass-btn-dark {
-    backdrop-filter: url(#liquid-glass-refract) blur(3px) saturate(200%);
+    backdrop-filter: url(#liquid-glass-refract) blur(4px) saturate(150%);
   }
 }
 
-/* Subtle refined scrollbars */
+/* Quiet scrollbars */
 .thin-scrollbar::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -278,12 +295,12 @@
 }
 
 .thin-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(15, 23, 42, 0.12);
+  background: rgba(90, 110, 120, 0.22);
   border-radius: 9999px;
 }
 
 .thin-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(15, 23, 42, 0.24);
+  background: rgba(90, 110, 120, 0.38);
 }
 
 .pb-safe {
@@ -297,4 +314,9 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Segmented tray children are always capsules, selected or not. */
+.liquid-glass-tray > button {
+  border-radius: 999px;
 }

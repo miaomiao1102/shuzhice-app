@@ -23,7 +23,7 @@ import {
   saveDraft,
   saveTheme,
 } from './core/storage';
-import { exportDeckToPptx } from './core/pptxExport';
+// pptxExport (PptxGenJS) is dynamically imported on export to keep first paint light.
 import { EditorPanel } from './components/EditorPanel';
 import { PreviewStudio } from './components/PreviewStudio';
 import { PolishModal } from './components/PolishModal';
@@ -190,6 +190,7 @@ export default function App() {
     setExportState('exporting');
     setExportMessage(null);
     try {
+      const { exportDeckToPptx } = await import('./core/pptxExport');
       const fileName = await exportDeckToPptx(deck.slides, report, theme);
       setChecklistOpen(false);
       setExportState('done');
@@ -211,7 +212,7 @@ export default function App() {
       <LiquidGlassFilter />
 
       {/* Strict 3-Zone Luminous Liquid-Glass Top Bar */}
-      <header className="sticky top-0 z-30 h-[56px] lg:h-[60px] px-4 sm:px-6 liquid-glass-bar border-b border-white/80 flex items-center justify-between gap-6 shrink-0">
+      <header className="sticky top-3 z-30 mx-3 sm:mx-5 mt-3 h-[60px] lg:h-[64px] px-5 sm:px-6 rounded-full liquid-glass-bar flex items-center justify-between gap-6 shrink-0">
         {/* Zone 1: Restrained Editorial Brand Wordmark */}
         <a
           href="#top"
@@ -221,7 +222,7 @@ export default function App() {
           }}
           className="flex items-baseline gap-2.5 whitespace-nowrap shrink-0"
         >
-          <span className="font-serif-editorial text-[20px] font-bold tracking-[-0.02em] text-slate-900">
+          <span className="font-serif-editorial text-[20px] font-bold tracking-[0.01em] text-slate-900">
             述职册
           </span>
           <span className="hidden xl:inline text-[12px] font-medium text-slate-400">
@@ -232,7 +233,7 @@ export default function App() {
         {/* Zone 2: Single Desktop Section Switcher (Zero Duplication with Left Panel) */}
         <nav
           aria-label="主编辑模块导航"
-          className="hidden lg:flex items-center gap-1 p-1 rounded-2xl liquid-glass-tray"
+          className="hidden lg:flex items-center gap-1 p-1 rounded-full liquid-glass-tray"
         >
           {NAV_SECTIONS.map((sec) => {
             const active = activeSection === sec.id;
@@ -242,7 +243,7 @@ export default function App() {
                 key={sec.id}
                 type="button"
                 onClick={() => handleSelectSection(sec.id)}
-                className={`min-h-[34px] px-3.5 py-1 rounded-xl text-[13px] font-medium transition-all whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 cursor-pointer ${
+                className={`min-h-[36px] px-4 py-1 rounded-full text-[13px] font-medium transition-all whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 cursor-pointer ${
                   active ? 'liquid-glass-active text-slate-900' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -262,7 +263,7 @@ export default function App() {
             onClick={() => setChecklistOpen(true)}
             disabled={exportState === 'exporting'}
             data-testid="open-export-checklist-btn"
-            className="liquid-glass-btn-dark min-h-[40px] px-4 py-2 rounded-xl text-[13px] font-medium inline-flex items-center gap-2 disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
+            className="liquid-glass-btn-dark min-h-[42px] px-5 py-2 rounded-full text-[13px] font-medium inline-flex items-center gap-2 disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
           >
             {exportState === 'exporting' ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -286,7 +287,7 @@ export default function App() {
       {exportMessage && (
         <div
           role="status"
-          className={`px-4 sm:px-6 py-2 text-[12.5px] flex items-center justify-between gap-3 border-b shrink-0 ${
+          className={`mx-3 sm:mx-5 mt-3 px-5 py-2.5 rounded-full text-[12.5px] flex items-center justify-between gap-3 border shrink-0 backdrop-blur-md ${
             exportState === 'error'
               ? 'bg-red-50/95 border-red-200 text-red-800'
               : 'bg-emerald-50/95 border-emerald-200 text-emerald-900'
@@ -311,10 +312,10 @@ export default function App() {
       )}
 
       {/* Main Content Area */}
-      <main className="flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-[460px_1fr] xl:grid-cols-[490px_1fr] pb-[64px] lg:pb-0">
+      <main className="flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-[460px_1fr] xl:grid-cols-[490px_1fr] pb-[104px] lg:pb-0">
         {/* Left Pane */}
         <div
-          className={`lg:block lg:h-full lg:overflow-hidden lg:border-r lg:border-slate-200/70 ${
+          className={`lg:block lg:h-full lg:overflow-hidden  ${
             mobileTab === 'edit' ? 'block flex-1' : 'hidden'
           }`}
         >
@@ -367,10 +368,10 @@ export default function App() {
         {mobileTab === 'themes' && (
           <section
             aria-label="移动端主题风格选择"
-            className="lg:hidden flex-1 px-4 py-5 space-y-4"
+            className="lg:hidden flex-1 px-5 py-7 space-y-5"
           >
             <div>
-              <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-slate-900">
+              <h2 className="text-[20px] font-semibold tracking-[0.01em] text-slate-900">
                 选择述职视觉风格
               </h2>
               <p className="text-[13px] text-slate-500 mt-1">
@@ -391,8 +392,8 @@ export default function App() {
                     }}
                     className={`w-full text-left rounded-2xl overflow-hidden transition-all cursor-pointer bg-white/95 ${
                       selected
-                        ? 'ring-2 ring-slate-900 shadow-[0_14px_32px_-12px_rgba(15,23,42,0.2)]'
-                        : 'ring-1 ring-slate-900/10 shadow-[0_8px_24px_-16px_rgba(15,23,42,0.14)]'
+                        ? 'ring-2 ring-slate-700/50 shadow-[0_20px_44px_-20px_rgba(90,120,135,0.45)]'
+                        : 'ring-1 ring-white/70 shadow-[0_16px_36px_-22px_rgba(90,120,135,0.4)]'
                     }`}
                   >
                     {coverSlide && (
@@ -404,7 +405,7 @@ export default function App() {
                         totalPages={deck.slides.length}
                       />
                     )}
-                    <div className="px-4 py-3 bg-white border-t border-slate-100 flex items-center justify-between">
+                    <div className="px-5 py-4 bg-white/85 border-t border-slate-100 flex items-center justify-between">
                       <div>
                         <div className="text-[14px] font-semibold text-slate-900">{t.name}</div>
                         <div className="text-[12px] text-slate-500 mt-0.5">{t.subtitle}</div>
@@ -424,13 +425,13 @@ export default function App() {
       {/* Mobile Fixed Liquid-Glass Bottom Thumb-Zone Navigation */}
       <nav
         aria-label="移动端底部导航"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 h-[56px] pb-safe liquid-glass-bar border-t border-white/85 grid grid-cols-4 items-center"
+        className="lg:hidden fixed bottom-3 left-3 right-3 z-40 h-[68px] px-2 rounded-full liquid-glass-bar grid grid-cols-4 items-stretch"
       >
         <button
           type="button"
           onClick={() => setMobileTab('edit')}
-          className={`h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer ${
-            mobileTab === 'edit' ? 'text-slate-900 font-semibold' : 'text-slate-500'
+          className={`my-1.5 rounded-full flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-all ${
+            mobileTab === 'edit' ? 'liquid-glass-active text-slate-900 font-semibold' : 'text-slate-500'
           }`}
         >
           <PenLine className="w-[19px] h-[19px]" />
@@ -440,8 +441,8 @@ export default function App() {
         <button
           type="button"
           onClick={() => setMobileTab('preview')}
-          className={`h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer ${
-            mobileTab === 'preview' ? 'text-slate-900 font-semibold' : 'text-slate-500'
+          className={`my-1.5 rounded-full flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-all ${
+            mobileTab === 'preview' ? 'liquid-glass-active text-slate-900 font-semibold' : 'text-slate-500'
           }`}
         >
           <Presentation className="w-[19px] h-[19px]" />
@@ -451,8 +452,8 @@ export default function App() {
         <button
           type="button"
           onClick={() => setMobileTab('themes')}
-          className={`h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer ${
-            mobileTab === 'themes' ? 'text-slate-900 font-semibold' : 'text-slate-500'
+          className={`my-1.5 rounded-full flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-all ${
+            mobileTab === 'themes' ? 'liquid-glass-active text-slate-900 font-semibold' : 'text-slate-500'
           }`}
         >
           <Palette className="w-[19px] h-[19px]" />
@@ -465,7 +466,7 @@ export default function App() {
             setPolishCondenseInit(deck.warnings.length > 0);
             setPolishOpen(true);
           }}
-          className="h-full flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-slate-900 cursor-pointer"
+          className="my-1.5 rounded-full flex flex-col items-center justify-center gap-0.5 text-slate-500 hover:text-slate-900 cursor-pointer transition-all"
         >
           <Wand2 className="w-[19px] h-[19px]" />
           <span className="text-[11px]">润色</span>
