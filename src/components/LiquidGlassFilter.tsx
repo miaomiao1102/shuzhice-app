@@ -9,25 +9,25 @@ const BEVEL_MAP_SVG = encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" preserveAspectRatio="none">
     <defs>
       <linearGradient id="gx" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="rgb(235,128,0)"/>
-        <stop offset="8%" stop-color="rgb(156,128,0)"/>
+        <stop offset="0%" stop-color="rgb(255,128,0)"/>
+        <stop offset="6%" stop-color="rgb(190,128,0)"/>
         <stop offset="18%" stop-color="rgb(128,128,0)"/>
         <stop offset="82%" stop-color="rgb(128,128,0)"/>
-        <stop offset="92%" stop-color="rgb(100,128,0)"/>
-        <stop offset="100%" stop-color="rgb(21,128,0)"/>
+        <stop offset="94%" stop-color="rgb(66,128,0)"/>
+        <stop offset="100%" stop-color="rgb(0,128,0)"/>
       </linearGradient>
       <linearGradient id="gy" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="rgb(128,235,0)"/>
-        <stop offset="16%" stop-color="rgb(128,154,0)"/>
+        <stop offset="0%" stop-color="rgb(128,255,0)"/>
+        <stop offset="12%" stop-color="rgb(128,190,0)"/>
         <stop offset="30%" stop-color="rgb(128,128,0)"/>
         <stop offset="70%" stop-color="rgb(128,128,0)"/>
-        <stop offset="84%" stop-color="rgb(128,102,0)"/>
-        <stop offset="100%" stop-color="rgb(128,21,0)"/>
+        <stop offset="88%" stop-color="rgb(128,66,0)"/>
+        <stop offset="100%" stop-color="rgb(128,0,0)"/>
       </linearGradient>
     </defs>
     <rect width="200" height="60" fill="rgb(128,128,0)"/>
-    <rect width="200" height="60" fill="url(#gx)" style="mix-blend-mode:normal" opacity="0.55"/>
-    <rect width="200" height="60" fill="url(#gy)" opacity="0.55"/>
+    <rect width="200" height="60" fill="url(#gx)" style="mix-blend-mode:normal" opacity="0.95"/>
+    <rect width="200" height="60" fill="url(#gy)" opacity="0.95"/>
   </svg>`
 );
 
@@ -49,10 +49,10 @@ export const LiquidGlassFilter: React.FC = () => {
       <defs>
         <filter
           id="liquid-glass-refract"
-          x="-4%"
-          y="-4%"
-          width="108%"
-          height="108%"
+          x="-12%"
+          y="-12%"
+          width="124%"
+          height="124%"
           colorInterpolationFilters="sRGB"
         >
           <feImage
@@ -67,7 +67,7 @@ export const LiquidGlassFilter: React.FC = () => {
           <feDisplacementMap
             in="SourceGraphic"
             in2="bevelMap"
-            scale="7"
+            scale="30"
             xChannelSelector="R"
             yChannelSelector="G"
             result="displaced"
@@ -79,7 +79,7 @@ export const LiquidGlassFilter: React.FC = () => {
             values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
             result="redChan"
           />
-          <feOffset in="redChan" dx="0.65" dy="0" result="redShift" />
+          <feOffset in="redChan" dx="1.8" dy="0" result="redShift" />
 
           <feColorMatrix
             in="displaced"
@@ -94,7 +94,7 @@ export const LiquidGlassFilter: React.FC = () => {
             values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"
             result="blueChan"
           />
-          <feOffset in="blueChan" dx="-0.65" dy="0" result="blueShift" />
+          <feOffset in="blueChan" dx="-1.8" dy="0" result="blueShift" />
 
           <feBlend in="redShift" in2="greenChan" mode="screen" result="rg" />
           <feBlend in="rg" in2="blueShift" mode="screen" result="chromatic" />
