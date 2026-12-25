@@ -38,11 +38,11 @@ export const PWAInstallButton: React.FC = () => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="ios-install-title"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/35 backdrop-blur-sm p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/25 backdrop-blur-md p-4"
           >
-            <div className="w-full max-w-sm rounded-2xl bg-white/95 backdrop-blur-xl border border-white p-5 shadow-2xl space-y-3">
+            <div className="w-full max-w-sm rounded-2xl bg-white/72 backdrop-blur-2xl backdrop-saturate-150 border border-white/80 p-6 shadow-[0_32px_72px_-28px_rgba(90,120,135,0.5)] space-y-3">
               <div className="flex items-center justify-between">
-                <h3 id="ios-install-title" className="text-[16px] font-semibold tracking-[-0.02em] text-slate-900">
+                <h3 id="ios-install-title" className="text-[16px] font-semibold tracking-[0.01em] text-slate-900">
                   添加「述职册」到主屏幕
                 </h3>
                 <button

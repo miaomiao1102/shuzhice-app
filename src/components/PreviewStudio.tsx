@@ -65,7 +65,7 @@ export const PreviewStudio: React.FC<PreviewStudioProps> = ({
   return (
     <section aria-label="实时幻灯片预览工作台" className="flex flex-col h-full bg-transparent">
       {/* Studio Liquid-Glass Top Bar: Desktop 4-swatch selector + Mobile compact single-row bar */}
-      <div className="liquid-glass-bar px-4 sm:px-6 py-2.5 lg:py-3 border-b border-slate-200/60 flex items-center justify-between gap-3">
+      <div className="liquid-glass-bar mx-4 sm:mx-6 mt-4 rounded-full px-4 sm:px-5 py-2 flex items-center justify-between gap-3 shrink-0">
         {/* Desktop Full Theme Swatch Bar */}
         <div className="hidden lg:flex items-center gap-2 flex-wrap" role="radiogroup" aria-label="幻灯片视觉风格">
           {THEME_LIST.map((t) => {
@@ -118,7 +118,7 @@ export const PreviewStudio: React.FC<PreviewStudioProps> = ({
         </button>
 
         {/* View Mode Switcher */}
-        <div className="flex items-center gap-1 p-1 rounded-xl liquid-glass-tray shrink-0">
+        <div className="flex items-center gap-1 p-1 rounded-full liquid-glass-tray shrink-0">
           <button
             type="button"
             onClick={() => setViewMode('single')}
@@ -148,7 +148,7 @@ export const PreviewStudio: React.FC<PreviewStudioProps> = ({
       {warnings.length > 0 && (
         <div
           role="alert"
-          className="px-4 sm:px-6 py-2.5 bg-amber-50/90 backdrop-blur-sm border-b border-amber-200/80 text-amber-900"
+          className="mx-4 sm:mx-6 mt-3 px-5 py-3 rounded-[24px] bg-amber-50/80 backdrop-blur-md border border-amber-200/70 text-amber-900 shrink-0"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
             <div className="flex items-center gap-2 font-medium">

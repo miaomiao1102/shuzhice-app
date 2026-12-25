@@ -174,9 +174,9 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({
   };
 
   return (
-    <section aria-label="述职内容编辑区" className="flex flex-col h-full bg-white/35">
+    <section aria-label="述职内容编辑区" className="flex flex-col h-full">
       {/* Liquid-Glass Utility Toolbar */}
-      <div className="liquid-glass-bar px-4 sm:px-6 py-3 border-b border-slate-200/60 space-y-2.5">
+      <div className="liquid-glass-bar mx-4 sm:mx-6 mt-4 rounded-[28px] px-5 py-4 space-y-3 shrink-0">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="text-[12px] text-slate-500 flex items-center gap-1.5">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500/80" aria-hidden="true" />
@@ -232,7 +232,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({
         {report.isDemo && (
           <div
             role="status"
-            className="px-3.5 py-2 rounded-xl bg-sky-50/85 border border-sky-200/70 flex items-center justify-between gap-3 text-[12px] text-slate-700"
+            className="px-4 py-2.5 rounded-full bg-white/55 backdrop-blur-md backdrop-saturate-150 border border-white/70 flex items-center justify-between gap-3 text-[12px] text-slate-700"
           >
             <span>当前为演示示例（林知远），直接改写即可自动切换为你的个人草稿。</span>
             <button
@@ -249,7 +249,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({
         <div
           role="tablist"
           aria-label="移动端编辑模块切换"
-          className="lg:hidden grid grid-cols-4 gap-1 p-1 rounded-2xl liquid-glass-tray"
+          className="lg:hidden grid grid-cols-4 gap-1 p-1 rounded-full liquid-glass-tray"
         >
           {SECTIONS.map((sec) => {
             const active = activeSection === sec.id;
@@ -276,11 +276,11 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({
       </div>
 
       {/* Scrollable Form Content — pure crisp Soft UI cards & modern sans-serif typography */}
-      <div className="flex-1 overflow-y-auto thin-scrollbar px-4 sm:px-6 py-5 space-y-5">
+      <div className="flex-1 overflow-y-auto thin-scrollbar px-5 sm:px-7 py-7 space-y-7">
         {activeSection === 'profile' && (
           <div className="space-y-5">
             <div>
-              <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-slate-900">
+              <h2 className="text-[20px] font-semibold tracking-[0.01em] text-slate-900">
                 基本信息与年度定调
               </h2>
               <p className="text-[13px] text-slate-500 mt-1">
@@ -386,7 +386,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({
         {activeSection === 'achievements' && (
           <div className="space-y-5">
             <div>
-              <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-slate-900">
+              <h2 className="text-[20px] font-semibold tracking-[0.01em] text-slate-900">
                 核心成果（困境 — 破局 — 战果）
               </h2>
               <p className="text-[13px] text-slate-500 mt-1">
@@ -562,7 +562,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({
         {activeSection === 'metrics' && (
           <div className="space-y-5">
             <div>
-              <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-slate-900">
+              <h2 className="text-[20px] font-semibold tracking-[0.01em] text-slate-900">
                 数据亮点与可视化图表
               </h2>
               <p className="text-[13px] text-slate-500 mt-1">
@@ -725,7 +725,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({
             {/* Reflections */}
             <div className="space-y-4">
               <div>
-                <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-slate-900">
+                <h2 className="text-[20px] font-semibold tracking-[0.01em] text-slate-900">
                   反思复盘
                 </h2>
                 <p className="text-[13px] text-slate-500 mt-1">
@@ -797,7 +797,7 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({
             {/* Next Year Plan */}
             <div className="space-y-4">
               <div>
-                <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-slate-900">
+                <h2 className="text-[20px] font-semibold tracking-[0.01em] text-slate-900">
                   明年计划（量化节点）
                 </h2>
                 <p className="text-[13px] text-slate-500 mt-1">

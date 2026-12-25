@@ -160,13 +160,13 @@ export const PolishModal: React.FC<PolishModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="polish-modal-title"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/35 backdrop-blur-sm p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/25 backdrop-blur-md p-0 sm:p-4"
     >
-      <div className="w-full sm:max-w-2xl max-h-[88vh] flex flex-col bg-white/95 backdrop-blur-xl rounded-t-3xl sm:rounded-2xl border border-white shadow-[0_24px_64px_-20px_rgba(15,23,42,0.28),0_0_0_1px_rgba(15,23,42,0.06)] overflow-hidden">
+      <div className="w-full sm:max-w-2xl max-h-[88vh] flex flex-col bg-white/72 backdrop-blur-2xl backdrop-saturate-150 rounded-t-3xl sm:rounded-2xl border border-white shadow-[0_32px_72px_-28px_rgba(90,120,135,0.5),0_0_0_0.5px_rgba(255,255,255,0.8)] overflow-hidden">
         {/* Header */}
         <div className="px-5 py-4 border-b border-slate-200/70 flex items-center justify-between bg-white/85">
           <div>
-            <h2 id="polish-modal-title" className="text-[17px] font-semibold tracking-[-0.02em] text-slate-900">
+            <h2 id="polish-modal-title" className="text-[17px] font-semibold tracking-[0.01em] text-slate-900">
               述职文案润色与数字核验
             </h2>
             <p className="text-[12.5px] text-slate-500 mt-0.5">
@@ -186,7 +186,7 @@ export const PolishModal: React.FC<PolishModalProps> = ({
         {/* Body */}
         <div className="flex-1 overflow-y-auto thin-scrollbar p-5 space-y-4 bg-slate-50/55">
           {/* Mode Tabs */}
-          <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl liquid-glass-tray">
+          <div className="grid grid-cols-2 gap-1.5 p-1 rounded-full liquid-glass-tray">
             <button
               type="button"
               onClick={() => {
